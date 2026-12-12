@@ -25,26 +25,32 @@ const displayName = (ge, co, nam) => {
     <h2 class="navHeading">Hello, ${nam}</h2>`;
     title.innerText = `Hello, ${nam} - MsgBies`;
 }
-const Name = prompt('Enter Your Name to Join !');
-if (Name !== null) {
-    let Gender = prompt("Enter 'M' for Male or 'F' for Female !");
-    if (Gender.toLowerCase() == 'm' || Gender.toLowerCase() == 'male') {
+// Cancelling used to call location.reload(), which re-ran this block and
+// prompted again — an endless loop the user could not escape. Cancelling now
+// leaves the page as a static preview instead.
+const askToJoin = () => {
+    const name = prompt('Enter Your Name to Join !');
+    if (name === null || !name.trim()) return false;
+
+    const gender = prompt("Enter 'M' for Male or 'F' for Female !");
+    if (gender === null) return false;
+
+    const g = gender.trim().toLowerCase();
+    if (g === 'm' || g === 'male') {
         finalGender = "Male";
-        displayName('male', 'maleBlue', Name);
-        process1(Name, finalGender);
+        displayName('male', 'maleBlue', name.trim());
+        process1(name.trim(), finalGender);
+        return true;
     }
-    else if (Gender.toLowerCase() == 'f' || Gender.toLowerCase() == 'female') {
+    if (g === 'f' || g === 'female') {
         finalGender = "Female";
-        displayName('female', 'femalePink', Name);
-        process1(Name, finalGender);
+        displayName('female', 'femalePink', name.trim());
+        process1(name.trim(), finalGender);
+        return true;
     }
-    else {
-        document.location.reload();
-    }
-}
-else {
-    document.location.reload();
-}
+    return false;
+};
+askToJoin();
 const append = (message, position, trueFalse, songName) => {
     const messageElement = document.createElement('div');
     if (trueFalse === true) {
@@ -57,8 +63,10 @@ const append = (message, position, trueFalse, songName) => {
     messageinsideElement.classList.add(position);
     messageContainer.append(messageElement);
     // playAudio(songName);
-    var audio = new Audio(songName);
-    audio.play();
+    if (songName) {
+        const audio = new Audio(songName);
+        audio.play().catch(() => {});
+    }
 }
 if (socket) socket.on('userJoined', data => {
     // playAudio('Img&Audio/joinedChat.mp3');
