@@ -40,3 +40,49 @@
     padding: 50px;
     margin: 50px;
 }
+/* ---------------------------------------------------------------------------
+   Responsive layer
+   The original rules used fixed pixel widths (500px navigation, 300px navbar,
+   5rem headings), which overflowed every phone. These override them below
+   768px and let the layout breathe.
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .navigation,
+    .container {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 1rem;
+        flex-direction: column;
+    }
+
+    .navbar {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: .25rem;
+        padding: 0;
+    }
+
+    .item {
+        margin: 4px;
+        padding: 8px 12px;
+        font-size: .95rem;
+    }
+
+    .heading {
+        font-size: clamp(1.75rem, 9vw, 3rem);
+        padding: 1rem;
+        text-align: center;
+        word-break: break-word;
+    }
+}
+
+@media (max-width: 420px) {
+    .item {
+        padding: 6px 10px;
+        font-size: .85rem;
+    }
+}

@@ -1,14 +1,32 @@
+/* ---------------------------------------------------------------------------
+   Small-screen layout.
+
+   This file used to set #home to width: 270%, #home::before to 350% and
+   #partner-section to 280%. Those are percentages of the viewport, so on a
+   390px phone the page became 1053px wide and the whole site scrolled
+   sideways. Everything below is expressed in 100% or auto instead.
+
+   It is loaded with media="screen and (max-width:1259px)", so these rules
+   only apply below that width.
+   --------------------------------------------------------------------------- */
+
 /* Navigation */
-#logo {
-    left: 0px;
-    top: 0px;
-    transform: scale(0.7);
+#navbar {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding: 0.25rem 0;
 }
 
-#logo1 {
-    right: 0px;
-    top: 0px;
-    transform: scale(0.7);
+#navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+}
+
+#navbar ul li {
+    font-size: 1rem;
 }
 
 #navbar ul li a {
@@ -17,40 +35,125 @@
     border-radius: 0.5rem;
 }
 
-/* Home Section  */
+#logo,
+#logo1 {
+    position: static;
+    transform: scale(0.7);
+    margin: 0;
+    height: 56px;
+    width: 72px;
+}
+
+/* Home Section */
 #home {
-    width: 270%;
-    height: 430px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    min-height: 70vh;
+    margin: 0.5rem;
+    padding: 1rem;
+    box-sizing: border-box;
 }
 
 #home::before {
-    height: 500px;
-    width: 350%;
+    width: 100%;
+    height: 100%;
 }
 
 #main-Border {
     display: none;
 }
 
-/* Services Section  */
-#services-container{
-    width: 270%;
-    height: 1100px;
-    flex-direction: column;
+#home h1 {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+    text-align: center;
 }
-#services{
-    flex-direction: column;
+
+#home p {
+    font-size: 1rem;
+    text-align: center;
 }
-/* Partners Section  */
+
+/* Services Section */
+#services-container {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    flex-direction: column;
+    padding: 1rem 0.5rem;
+    box-sizing: border-box;
+}
+
+#services {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+#services .box {
+    width: auto;
+    max-width: 100%;
+    margin: 0.5rem 0;
+    box-sizing: border-box;
+}
+
+#services .box img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Partners Section */
 #partner-section {
-    width: 280%;
-    height: 500px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    padding: 1rem 0.5rem;
+    box-sizing: border-box;
 }
+
 #partner-section::before {
-    width: 280%;
-    height: 500px;
+    width: 100%;
+    height: 100%;
 }
 
-/* Contact us Section */
+#partners {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
 
-/* Copyright Footer  */
+#partners img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Contact Section */
+#contact {
+    width: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#contact-box form {
+    width: auto;
+    max-width: 100%;
+}
+
+#contact-box input,
+#contact-box textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Footer */
+footer {
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* Images never exceed their container */
+img {
+    max-width: 100%;
+}

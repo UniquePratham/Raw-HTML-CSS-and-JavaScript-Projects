@@ -124,3 +124,32 @@ body {
     left: -10vw;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Responsive layer
+   The scene is positioned in rem units against a 40rem-wide stage, so on a
+   phone the "vs" panel sat 36rem from the left and pushed the page 400px wide.
+   Below 768px the stage scales down and the panel is centred instead.
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .vs {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 2rem;
+        width: 8rem;
+        height: 5.5rem;
+    }
+
+    .startGame,
+    .gameOver {
+        width: 8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .vs {
+        width: 6rem;
+        height: 4rem;
+        bottom: 1rem;
+    }
+}

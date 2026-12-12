@@ -79,3 +79,57 @@ button:hover {
     background-color: rgb(177, 93, 9);
     border: 4px solid rgb(221, 113, 36);
 }
+/* ---------------------------------------------------------------------------
+   Responsive layer
+   The calculator was a fixed 700px box with a 600px input and 100px keys, so
+   it overflowed every phone. Everything is fluid below 768px.
+   --------------------------------------------------------------------------- */
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 100%;
+        max-width: 420px;
+        padding: .5rem;
+    }
+
+    h1 {
+        width: auto;
+        max-width: 100%;
+        font-size: clamp(1.5rem, 8vw, 2.5rem);
+        padding: .35rem .75rem;
+    }
+
+    input {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: clamp(1.4rem, 7vw, 2.2rem);
+        margin-top: .75rem;
+    }
+
+    table {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 4px;
+        font-size: clamp(1.1rem, 6vw, 1.8rem);
+    }
+}
+
+@media (max-width: 420px) {
+    button {
+        margin: 3px;
+        font-size: 1.15rem;
+    }
+}

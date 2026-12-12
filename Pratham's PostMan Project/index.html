@@ -19,6 +19,32 @@
         #responsePre {
             height: 500px;
         }
+
+        /* The response pane is a <pre> of JSON, so one long unbroken token
+           used to widen the whole page. Let it scroll inside its own box. */
+        #responsePre,
+        #responsePre code {
+            max-width: 100%;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        @media (max-width: 768px) {
+            #responsePre {
+                height: 320px;
+                font-size: 0.8rem;
+            }
+
+            .nav-item.mx-5 {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            .col-form-label {
+                padding-bottom: 0.25rem;
+            }
+        }
     </style>
 </head>
 
