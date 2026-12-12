@@ -1,6 +1,6 @@
 # Vanilla HTML / CSS / JavaScript Projects
 
-Fifteen self-contained mini projects, each built with plain HTML, CSS and
+Sixteen self-contained mini projects, each built with plain HTML, CSS and
 JavaScript — no frameworks, no build step, no dependencies.
 
 **Live gallery:** <https://raw-html-css-js-projects.vercel.app>
@@ -16,6 +16,7 @@ Open `index.html` and pick a project, or open any project folder directly.
 | [Calculator Project](Calculator%20Project/) | Arithmetic calculator |
 | [Car Animation Project](Car%20Animation%20Project/) | Animated Lamborghini scene with sound |
 | [Chat App by CWH](Chat%20App%20by%20CWH/) | Realtime chat UI |
+| [Clock Using HTML, CSS & JS](Clock%20Using%20HTML,%20CSS%20&%20JS/) | Analogue clock drawn with pure JS |
 | [CoOk the BoOk Library Project](CoOk%20the%20BoOk%20Library%20Project/) | Recipe library |
 | [CV Screener Project](CV%20Screener%20Project/) | Résumé screening form |
 | [Dictionary App Project](Dictionary%20App%20Project/) | Word lookup |
