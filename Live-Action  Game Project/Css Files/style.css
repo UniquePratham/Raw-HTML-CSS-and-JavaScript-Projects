@@ -191,3 +191,56 @@ body {
         margin: 0.25rem;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   Touch controls
+   The game was keyboard-only. The pad is shown on coarse pointers and below
+   768px, and sits above the stage so it never covers the characters.
+   --------------------------------------------------------------------------- */
+#touchPad {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    background: rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
+    touch-action: manipulation;
+}
+
+.touchBtn {
+    flex: 1 1 0;
+    max-width: 6rem;
+    height: 3.25rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff8e1;
+    background: #2e1a0f;
+    border: 2px solid #ffb300;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.touchBtn:active,
+.touchBtn.is-pressed {
+    background: #ffb300;
+    color: #2e1a0f;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #touchPad {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    #touchPad {
+        display: flex;
+    }
+}

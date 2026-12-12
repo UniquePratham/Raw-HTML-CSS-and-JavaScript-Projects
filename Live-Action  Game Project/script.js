@@ -114,3 +114,43 @@ startBtn.addEventListener("click", () => {
         }
     }, 100);
 })
+
+// ---------------------------------------------------------------------------
+// Touch controls
+// The game only listened for ArrowUp / ArrowLeft / ArrowRight / Space, so it
+// was unplayable on a phone. The pad dispatches the same key events the
+// keyboard does, so the existing handler runs unchanged.
+// ---------------------------------------------------------------------------
+(function bindTouchControls() {
+    const pad = document.getElementById('touchPad');
+    if (!pad) return;
+
+    const keyFor = {
+        left: 'ArrowLeft',
+        right: 'ArrowRight',
+        jump: 'ArrowUp',
+        kick: ' ',
+    };
+
+    const press = (act) => {
+        const key = keyFor[act];
+        if (!key) return;
+        document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    };
+
+    pad.querySelectorAll('.touchBtn').forEach((btn) => {
+        const act = btn.dataset.act;
+        btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            btn.classList.add('is-pressed');
+            press(act);
+        });
+        btn.addEventListener('pointerup', () => btn.classList.remove('is-pressed'));
+        btn.addEventListener('pointercancel', () => btn.classList.remove('is-pressed'));
+        btn.addEventListener('pointerleave', () => btn.classList.remove('is-pressed'));
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            press(act);
+        });
+    });
+})();
