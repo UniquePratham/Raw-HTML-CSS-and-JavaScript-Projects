@@ -9,7 +9,7 @@ let vs = document.querySelector(".vs");
 let superKickCont = document.querySelector("#superKickCont");
 let bgMusic = new Audio("Resource/gameMusic.mp3");
 let gameOverMusic = new Audio("Resource/gameOver.mp3");
-let collideMusic = new Audio("Resource/ColldingSound.wav");
+let collideMusic = new Audio("Resource/CollidingSound.wav");
 let jumpMusic = new Audio("Resource/JumpingSound.wav");
 let noofKick = 0, totalKicks = 5, score = 0, crossCheck = true;
 function updateScore(value) {
