@@ -26,37 +26,35 @@
     background: rgba(30, 41, 59, .65); border: 1px solid #1e293b;
     color: inherit; transition: transform .15s ease, border-color .15s ease, background .15s ease;
   }
-  .card:hover {
+  .card:hover, .card:focus-visible {
     transform: translateY(-3px); border-color: #38bdf8;
     background: rgba(30, 41, 59, .95);
   }
+  .card:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
   .icon { font-size: 1.6rem; line-height: 1; }
   .name { font-weight: 600; font-size: 1rem; line-height: 1.35; }
   .go { font-size: .8rem; color: #38bdf8; margin-top: auto; }
   footer { margin-top: 3rem; font-size: .85rem; color: #64748b; }
+  footer a { color: #38bdf8; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Vanilla HTML / CSS / JavaScript Projects</h1>
   <p class="sub">
-    24 self-contained mini projects, each built with plain HTML, CSS and
+    15 self-contained mini projects, each built with plain HTML, CSS and
     JavaScript &mdash; no frameworks, no build step. Pick one to open it.
   </p>
   <div class="grid">
     <a class="card" href="Anisha%20Pratham%20Project/index.html">
-      <span class="icon">&#127968;</span>
+      <span class="icon">&#128105;</span>
       <span class="name">Anisha Pratham Project</span>
       <span class="go">Open &rarr;</span>
     </a>
     <a class="card" href="Backend%20Project/index.html">
       <span class="icon">&#9881;&#65039;</span>
       <span class="name">Backend Project</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="CV%20Screener%20Project/index.html">
-      <span class="icon">&#128196;</span>
-      <span class="name">CV Screener Project</span>
       <span class="go">Open &rarr;</span>
     </a>
     <a class="card" href="Calculator%20Project/index.html">
@@ -79,34 +77,24 @@
       <span class="name">CoOk the BoOk Library Project</span>
       <span class="go">Open &rarr;</span>
     </a>
+    <a class="card" href="CV%20Screener%20Project/index.html">
+      <span class="icon">&#128196;</span>
+      <span class="name">CV Screener Project</span>
+      <span class="go">Open &rarr;</span>
+    </a>
     <a class="card" href="Dictionary%20App%20Project/index.html">
       <span class="icon">&#128214;</span>
       <span class="name">Dictionary App Project</span>
       <span class="go">Open &rarr;</span>
     </a>
     <a class="card" href="Dragon%20Travels%20Project/index.html">
-      <span class="icon">&#128009;</span>
+      <span class="icon">&#9992;&#65039;</span>
       <span class="name">Dragon Travels Project</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="FreshShresh%20News%20Project/index.html">
-      <span class="icon">&#128240;</span>
-      <span class="name">FreshShresh News Project</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="KeyBoard%20Project/index.html">
-      <span class="icon">&#9000;&#65039;</span>
-      <span class="name">KeyBoard Project</span>
       <span class="go">Open &rarr;</span>
     </a>
     <a class="card" href="Live-Action%20%20Game%20Project/index.html">
       <span class="icon">&#127918;</span>
       <span class="name">Live-Action  Game Project</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="Magic%20Notes%20Project%20%28Exercise%20-%203%29/index.html">
-      <span class="icon">&#128221;</span>
-      <span class="name">Magic Notes Project (Exercise - 3)</span>
       <span class="go">Open &rarr;</span>
     </a>
     <a class="card" href="MeriGroceryAapkiGrocery%20Project/index.html">
@@ -119,39 +107,14 @@
       <span class="name">MsgBies - RealTime Chat App</span>
       <span class="go">Open &rarr;</span>
     </a>
-    <a class="card" href="Pratham%27s%20PostMan%20Project/index.html">
-      <span class="icon">&#128193;</span>
+    <a class="card" href="Pratham's%20PostMan%20Project/index.html">
+      <span class="icon">&#128231;</span>
       <span class="name">Pratham's PostMan Project</span>
       <span class="go">Open &rarr;</span>
     </a>
     <a class="card" href="Responsive%20Website/index.html">
-      <span class="icon">&#128241;</span>
+      <span class="icon">&#127760;</span>
       <span class="name">Responsive Website</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="SnakeMania%20Project/index.html">
-      <span class="icon">&#128013;</span>
-      <span class="name">SnakeMania Project</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="Spotify%20App%20Project/index.html">
-      <span class="icon">&#127925;</span>
-      <span class="name">Spotify App Project</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="Spotify%20Clone/index.html">
-      <span class="icon">&#127911;</span>
-      <span class="name">Spotify Clone</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="Tic%20Tac%20Toe%20Game%20by%20CWH/index.html">
-      <span class="icon">&#10060;</span>
-      <span class="name">Tic Tac Toe Game by CWH</span>
-      <span class="go">Open &rarr;</span>
-    </a>
-    <a class="card" href="Tic%20Tac%20Toe%20Project/index.html">
-      <span class="icon">&#11036;</span>
-      <span class="name">Tic Tac Toe Project</span>
       <span class="go">Open &rarr;</span>
     </a>
     <a class="card" href="Tranparent%20Login%20Form/index.html">
@@ -159,13 +122,12 @@
       <span class="name">Tranparent Login Form</span>
       <span class="go">Open &rarr;</span>
     </a>
-    <a class="card" href="Win11SourceCodebyCWH/index.html">
-      <span class="icon">&#128187;</span>
-      <span class="name">Win11SourceCodebyCWH</span>
-      <span class="go">Open &rarr;</span>
-    </a>
   </div>
-  <footer>Each project lives in its own folder and runs directly in the browser.</footer>
+  <footer>
+    The deployed projects &mdash; SnakeMania, Tic Tac Toe, Spotify, KeyBoard,
+    Magic Notes, Windows 11 and FreshShresh News &mdash; live in their own
+    repositories. See <a href="https://github.com/UniquePratham?tab=repositories">the profile</a>.
+  </footer>
 </div>
 </body>
 </html>
