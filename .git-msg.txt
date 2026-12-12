@@ -1,26 +1,7 @@
-Make SnakeMania and the virtual keyboard usable on a phone
+Add Firebase Hosting config to SnakeMania and the keyboard
 
-Both were laid out for a desktop window and scrolled sideways on a phone.
-
-SnakeMania
-- The board used a 90vw container offset by a fixed 5rem and a 6rem heading.
-  On a phone the heading alone was wider than the viewport. Below 768px the
-  offsets become proportional, the type scales with the viewport, and the
-  difficulty and game buttons wrap.
-
-Virtual keyboard
-- The text area was a fixed 80rem, wider than any phone and wider than the row
-  at 1024. It now fills its container up to that width.
-- The keyboard itself is a replica of a physical layout: fourteen keys across,
-  each with a fixed width. It cannot reflow without becoming a different thing,
-  so below 1024px it scrolls inside its own container and the page never
-  scrolls sideways.
-
-Tic Tac Toe, Spotify and Magic Notes were already responsive from 360px up and
-are unchanged.
-
-Each project now has a README with desktop and mobile screenshots.
-
-Verified with no horizontal overflow at 360, 390, 768, 1024 and 1440.
+Neither had a firebase.json, so the sites could only be deployed by hand and
+the responsive fixes could not reach them. Each now has the config and a
+.firebaserc naming its project, and both are deployed.
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
