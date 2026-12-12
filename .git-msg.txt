@@ -1,7 +1,0 @@
-Add Firebase Hosting config to SnakeMania and the keyboard
-
-Neither had a firebase.json, so the sites could only be deployed by hand and
-the responsive fixes could not reach them. Each now has the config and a
-.firebaserc naming its project, and both are deployed.
-
-Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>

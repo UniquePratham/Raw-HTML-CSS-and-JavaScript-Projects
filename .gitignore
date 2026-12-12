@@ -8,3 +8,6 @@ Funngro/
 __pycache__/
 
 .vercel
+
+# Firebase CLI local state
+.firebase/
