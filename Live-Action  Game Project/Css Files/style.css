@@ -153,3 +153,41 @@ body {
         bottom: 1rem;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   Responsive layer
+   .flexDisplay is a single row holding a 12rem button, a 40rem title and the
+   score, so on a phone the button and the title overlapped. Below 768px the
+   row becomes a column and the title is allowed to wrap.
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .flexDisplay {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        box-sizing: border-box;
+    }
+
+    .startGame,
+    .gameOver {
+        width: auto;
+        height: auto;
+        margin: 0.25rem;
+    }
+
+    .titleDisplay {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        font-size: clamp(1rem, 5vw, 1.5rem);
+        padding: 0.4rem 0.6rem;
+        margin: 0.25rem;
+        box-sizing: border-box;
+    }
+
+    #scoreCont,
+    #superKickCont {
+        font-size: 1.1rem;
+        margin: 0.25rem;
+    }
+}
