@@ -23,10 +23,17 @@ body {
   align-items: center;
   margin: 1rem;
   padding: 0.5rem;
+  /* The row must be allowed to shrink, or the textarea's max-width cannot
+     take effect inside it. */
+  min-width: 0;
+  max-width: 100%;
 }
 #inputBox {
   height: 10rem;
-  width: 80rem;
+  /* A fixed 80rem is 800px, wider than any phone and wider than the row at
+     1024. It now fills the container up to that width instead. */
+  width: 100%;
+  max-width: 80rem;
   font-size: 1.5rem;
   text-align: center;
   margin: 0.5rem;
@@ -138,4 +145,44 @@ body {
 }
 .upperCase {
   text-transform: uppercase;
+}
+/* --------------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------------
+   This is a replica of a physical keyboard: fourteen keys across, each with a
+   fixed width. It cannot reflow to a phone without becoming a different thing,
+   so below 1024 the keyboard scrolls inside its own container instead of
+   pushing the page sideways. The page itself never scrolls horizontally.
+   -------------------------------------------------------------------------- */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 1024px) {
+  .keyboardContainer {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .inputContainer {
+    padding-inline: 0.5rem;
+  }
+
+  #inputBox {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  #inputBox {
+    height: 8rem;
+    font-size: 1.2rem;
+  }
+
+  .btn {
+    font-size: 1.1rem;
+  }
 }

@@ -208,3 +208,66 @@ body {
 .pink {
   background-color: hotpink;
 }
+
+/* --------------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------------
+   The board was laid out for a desktop window: a 90vw container offset by a
+   fixed 5rem, and a 6rem heading. On a phone the heading alone is wider than
+   the viewport, so the page scrolled sideways. The offsets become proportional
+   and the type scales with the viewport below 768px.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .gameContainer {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.6rem;
+  }
+
+  #welcomeBoard {
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  .gameHeading {
+    font-size: clamp(2.4rem, 9vw, 4rem);
+    text-align: center;
+    margin-bottom: 2.4rem;
+    margin-top: 1.2rem;
+  }
+
+  .gameTitle {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    text-align: center;
+  }
+
+  .chooseDifficultyContainer,
+  .gameButtonsContainer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .chooseBtn,
+  .gameBtn {
+    font-size: 1.6rem;
+    padding: 0.8rem 1.6rem;
+  }
+
+  #gameBoard {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .gameHeading {
+    font-size: 2.2rem;
+  }
+}
