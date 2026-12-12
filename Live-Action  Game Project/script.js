@@ -121,7 +121,7 @@ startBtn.addEventListener("click", () => {
 // was unplayable on a phone. The pad dispatches the same key events the
 // keyboard does, so the existing handler runs unchanged.
 // ---------------------------------------------------------------------------
-(function bindTouchControls() {
+;(function bindTouchControls() {
     const pad = document.getElementById('touchPad');
     if (!pad) return;
 
