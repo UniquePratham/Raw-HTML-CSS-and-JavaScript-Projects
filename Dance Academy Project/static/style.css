@@ -60,7 +60,7 @@
     position: relative;
     height: 800px;
     width: 100%;
-    background: center / cover no-repeat url("/static/danceacademy.jpg");
+    background: center / cover no-repeat url("danceacademy.jpg");
     background-size: 100% 100%;
     display: flex;
     flex-direction: column;

@@ -1,4 +1,9 @@
-const socket = io('http://localhost:8000', { transports: ['websocket'] });
+// The chat server is not deployed, so the page has to survive without it.
+// Point SOCKET_URL at a running instance of Server/index.js to go live.
+const SOCKET_URL = window.MSGBIES_SOCKET_URL || "http://localhost:8000";
+const socket = typeof io === "function"
+  ? io(SOCKET_URL, { transports: ["websocket"], reconnectionAttempts: 2, timeout: 4000 })
+  : null;
 const inputMessage = document.getElementById('inputMessage');
 const btn = document.getElementById('btn');
 const messageContainer = document.querySelector('.container');
@@ -10,6 +15,7 @@ const title = document.querySelector('title');
 // }
 let finalGender;
 const process1 = (n, g) => {
+    if (!socket) return;
     socket.emit('genderDecide', g);
     socket.emit('newuserJoined', n);
 }
@@ -54,7 +60,7 @@ const append = (message, position, trueFalse, songName) => {
     var audio = new Audio(songName);
     audio.play();
 }
-socket.on('userJoined', data => {
+if (socket) socket.on('userJoined', data => {
     // playAudio('Img&Audio/joinedChat.mp3');
     if (data.finalgender == 'Male') {
         append(`<i class="fa fa-male maleBlue"></i>&nbsp;New User&nbsp;<i class="fa fa-arrow-right maleBlue"></i>&nbsp;<b>${data.Name}</b> Joined Chat`, 'center', true, 'Img&Audio/joinedChat.mp3');
@@ -64,11 +70,11 @@ socket.on('userJoined', data => {
     }
 })
 
-socket.on('messageReceived', data => {
+if (socket) socket.on('messageReceived', data => {
     append(`<b>${data.Name}</b>:&nbsp;${data.Message}`, 'left', false, 'Img&Audio/newMessage.mp3');
     // playAudio('Img&Audio/newMessage.mp3');
 });
-socket.on('lefttheChat', data => {
+if (socket) socket.on('lefttheChat', data => {
     // playAudio('Img&Audio/lefttheChat.mp3');
     if (data.Gender == "Male") {
         append(`<i class="fa fa-male maleBlue"></i>&nbsp;${data.Name} Left the Chat ...`, 'center', true, 'Img&Audio/lefttheChat.mp3');
@@ -90,7 +96,7 @@ btn.addEventListener('click', () => {
     else {
         const Message = inputMessage.value;
         append(`<b>You</b>:&nbsp;${Message}`, 'right', false, "");
-        socket.emit('messageSend', Message);
+        if (socket) socket.emit('messageSend', Message);
         inputMessage.value = "";
     }
 })
