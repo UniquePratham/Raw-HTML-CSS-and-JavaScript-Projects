@@ -36,6 +36,13 @@
   .go { font-size: .8rem; color: #38bdf8; margin-top: auto; }
   footer { margin-top: 3rem; font-size: .85rem; color: #64748b; }
   footer a { color: #38bdf8; }
+  /* The footer link was 62x18. Give it a 44px hit area. */
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.5rem;
+  }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 </head>
