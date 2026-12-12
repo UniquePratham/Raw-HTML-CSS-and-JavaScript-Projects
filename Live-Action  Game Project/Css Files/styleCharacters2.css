@@ -18,3 +18,37 @@
   bottom: 0.1rem;
   right: 21.5rem;
 }
+
+/* ---------------------------------------------------------------------------
+   Responsive layer
+   The characters are absolutely positioned in rem against a 40rem stage
+   (hero at left:28rem, villain at right:27rem), so on a phone they sat far
+   outside the viewport. Below 768px they are pulled in to the stage edges.
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .gameHero {
+        left: 1rem;
+        width: 4rem;
+        height: 10rem;
+    }
+
+    .gameVillain {
+        right: 1rem;
+        width: 5rem;
+        height: 10rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .gameHero {
+        left: 0.5rem;
+        width: 3rem;
+        height: 8rem;
+    }
+
+    .gameVillain {
+        right: 0.5rem;
+        width: 4rem;
+        height: 8rem;
+    }
+}
